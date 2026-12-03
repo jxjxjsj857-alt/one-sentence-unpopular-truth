@@ -12,7 +12,10 @@ ENTRY = "Nobody is too busy, they just decided you are not worth the time."
 
 
 def main() -> None:
-    text = ENTRY.strip()
+    # Collapse every whitespace run to one space (and strip the ends), so
+    # the entry is a clean single line even if the source string is edited
+    # later with stray spaces or line breaks.
+    text = " ".join(ENTRY.split())
     assert 1 <= len(text) <= 200, f"entry length {len(text)} out of range 1-200"
     assert "\n" not in text and "\r" not in text, "entry must be a single line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
